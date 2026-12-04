@@ -1,4 +1,4 @@
-window.__ModuleLoader__.load({ id: '@local/dsh-idea-line', factory() {
+window.__ModuleLoader__.load({ id: 'dsh-idea-line', factory() {
   return {
     inject: ['contextMenus', 'locale'],
     apply(ctx) {

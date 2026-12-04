@@ -4,7 +4,7 @@
 
 ## 安装与使用
 
-1. 下载或克隆本仓库，在 Windows 上打开 DSH 的 **插件 → 添加插件**，选择插件所在的本地目录并启用。安装插件目录不等于添加 DSH 工作区。
+1. 在 Windows 上打开 DSH 的 **插件 → 添加插件**，输入 `git+https://github.com/lijian-fighting/dsh-idea-line.git#v1.0.4`，也可以下载对应版本后选择本地目录。已安装旧版 `@local/dsh-idea-line` 的用户，先停用旧版，再启用正式版，避免重复注册。安装插件不等于添加 DSH 工作区。当前声明的 DSH 兼容版本为 `0.2.2-rc.5`。
 2. 确认 `idea64.exe` 在 DSH 进程的 `PATH` 中。调整 `PATH` 后，完全退出并重开 DSH。
 3. 在聊天里右键一个带起始行号的文件引用，选择 **在 IntelliJ IDEA 中打开**。例如，引用 `C:\code\app\src\Main.java` 的第 73 行时，菜单会显示 `L73`。
 

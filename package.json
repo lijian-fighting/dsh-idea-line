@@ -1,7 +1,9 @@
 {
-  "name": "@local/dsh-idea-line",
-  "version": "1.0.3",
-  "private": true,
+  "name": "dsh-idea-line",
+  "version": "1.0.4",
+  "license": "MIT",
+  "author": "lijian-fighting",
+  "engines": {"dsh": "0.2.2-rc.5"},
   "type": "module",
   "description": "Open a DSH source reference at its line in IntelliJ IDEA on Windows.",
   "repository": {"type": "git", "url": "git+https://github.com/lijian-fighting/dsh-idea-line.git"},
