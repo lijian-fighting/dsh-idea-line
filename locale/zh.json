@@ -1,0 +1,1 @@
+{"meta":{"title":"IDEA 源码跳转","description":"在 DSH 聊天中右键带行号的可点击文件引用，选择「在 IntelliJ IDEA 中打开」。仅支持 Windows，且 idea64.exe 必须在 DSH 进程的 PATH 中。本机盘符绝对路径无需添加工作区；插件不会上传源码内容。"}}

@@ -1,0 +1,1 @@
+{"meta":{"title":"Open source lines in IntelliJ IDEA","description":"Right-click a clickable source reference with a line number in DSH chat and choose Open in IntelliJ IDEA. Requires Windows and idea64.exe on the DSH host PATH. Absolute local drive paths do not require a registered workspace. No source content is uploaded."}}

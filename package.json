@@ -1,0 +1,13 @@
+{
+  "name": "@local/dsh-idea-line",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "description": "Open a DSH source reference at its line in IntelliJ IDEA on Windows.",
+  "repository": {"type": "git", "url": "git+https://github.com/lijian-fighting/dsh-idea-line.git"},
+  "keywords": ["deepseek-harness", "dsh", "intellij-idea", "windows"],
+  "scripts": {"test": "node --test --test-isolation=none plugin.test.js"},
+  "exports": {".": "./index.js", "./client": "./client.js", "./icon": "./icon.svg", "./locale/*.json": "./locale/*.json"},
+  "files": ["index.js", "client.js", "icon.svg", "locale", "cordis.patch.yml", "README.md"],
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}, "client": {"platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-context-menu"]}}
+}

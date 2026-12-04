@@ -1,0 +1,3 @@
+- insert:
+    - id: local-idea-line
+      name: '@local/dsh-idea-line'
