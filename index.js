@@ -2,7 +2,9 @@ import { spawn } from 'node:child_process';
 import { realpath, stat } from 'node:fs/promises';
 import { win32 as p } from 'node:path';
 
-export const inject = ['webServer', 'connection', 'sessions', 'sessionPersistence', 'subprocess'];
+// DSH 0.2.2-rc.2 起，路由准入改由 webServer 的 `auth` 声明完成，handler 直接收到已准入的 Peer
+// （第三参数）；`connection.requestRejection()` 已从宿主移除，`connection` 因此不再需要注入。
+export const inject = ['webServer', 'sessions', 'sessionPersistence', 'subprocess'];
 const route = '/local-idea-line/open';
 
 class RequestError extends Error {
@@ -69,13 +71,13 @@ function launch(executable, args) {
 }
 
 export function createHandler(ctx, { platform = process.platform, open = launch, fs } = {}) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     res.setHeader('content-type', 'application/json; charset=utf-8');
     res.setHeader('cache-control', 'no-store');
     const send = (status, payload) => { res.statusCode = status; res.end(JSON.stringify(payload)); };
     try {
-      const denied = ctx.connection.requestRejection(req);
-      if (denied) throw new RequestError(denied, '请求未获授权。');
+      // 准入已由载体按 `auth: 'required'` 完成，并把 Peer 交给 handler；这里只确认它确实到过。
+      if (!peer) throw new RequestError(401, '请求未获授权。');
       if (req.method !== 'POST') { res.setHeader('allow', 'POST'); throw new RequestError(405, '只接受 POST。'); }
       if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) {
         throw new RequestError(403, 'IDEA 跳转只接受本机连接。');
@@ -120,5 +122,5 @@ export function createHandler(ctx, { platform = process.platform, open = launch,
 }
 
 export function apply(ctx) {
-  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: route, handler: createHandler(ctx) }), 'IDEA: open source line');
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: route, auth: 'required', handler: createHandler(ctx) }), 'IDEA: open source line');
 }

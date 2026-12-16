@@ -3,7 +3,7 @@
   "version": "1.0.4",
   "license": "MIT",
   "author": "lijian-fighting",
-  "engines": {"dsh": "0.2.2-rc.5"},
+  "engines": {"dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0"},
   "type": "module",
   "description": "Open a DSH source reference at its line in IntelliJ IDEA on Windows.",
   "repository": {"type": "git", "url": "git+https://github.com/lijian-fighting/dsh-idea-line.git"},
